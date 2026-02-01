@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Login - MechParts</title>
+  <link rel="stylesheet" href="/public/css/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">MechParts</div>
+    <div class="nav">
+      <div style="color:rgba(255,255,255,0.9)">For Parts</div>
+      <div style="color:rgba(255,255,255,0.9)">For Business</div>
+      <div class="actions">
+        <a href="/auth.html" class="btn signup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>Welcome back 👋</h1>
+        <p>Log in to manage orders, view parts, and place new orders with ease.</p>
+        <div style="margin-top:20px;">
+          <a class="btn primary" href="/">Browse parts</a>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <h3>Log In</h3>
+        <div class="input"><input id="login-email" placeholder="Email" /></div>
+        <div class="input"><input id="login-password" placeholder="Password" type="password" /></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+          <button class="btn primary" id="btn-login">Log In</button>
+          <a class="btn ghost" href="/auth.html">Sign Up</a>
+        </div>
+        <div id="login-msg" style="color:red;margin-top:12px;text-align:center"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/public/js/main.js"></script>
+  <script>
+    if (window.renderHeader) window.renderHeader();
+
+    document.getElementById('btn-login').onclick = async function(){
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const msg = document.getElementById('login-msg'); msg.textContent = '';
+      if (!email || !password) return msg.textContent = 'Enter email and password';
+      this.disabled = true;
+      const res = await Auth.login(email,password).catch(e=>({message:'Network error'}));
+      this.disabled = false;
+      if (res.token) {
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('role', res.role);
+        localStorage.setItem('name', res.name);
+        if (res.role === 'admin') window.location = '/admin/dashboard.html';
+        else window.location = '/';
+      } else {
+        msg.textContent = res.message || 'Login failed';
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | MechCentral</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #854d0e;
+      --primary-hover: #a16207;
+      --secondary: #0f172a;
+      --bg: #0f172a;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --error: #ef4444;
+    }
+
+    * { box-sizing: border-box; transition: all 0.2s ease; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 20% 20%, rgba(133, 77, 14, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(133, 77, 14, 0.1) 0%, transparent 40%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .login-container { width: 100%; max-width: 420px; padding: 20px; }
+
+    .login-card {
+      background: var(--card-bg);
+      padding: 48px;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .brand { font-weight: 800; font-size: 1.75rem; letter-spacing: -1px; margin-bottom: 8px; color: var(--secondary); }
+    .brand span { color: var(--primary); }
+
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 32px; }
+
+    .form-group { text-align: left; margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(133, 77, 14, 0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-login:hover { background: #1e293b; transform: translateY(-1px); }
+
+    #error-msg {
+      background: #fef2f2;
+      color: var(--error);
+      font-size: 0.85rem;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .footer-links { margin-top: 32px; font-size: 0.85rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+
+    .loading { opacity: 0.7; pointer-events: none; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="brand">Mech<span>Central</span></div>
+      <div class="subtitle">Administrative Management Portal</div>
+
+      <div id="error-msg">Invalid administrator credentials.</div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label>Admin Email</label>
+          <input type="email" id="email" placeholder="name@mechparts.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Secret Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-login" id="submit-btn">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="footer-links">
+        <a href="/">← Return to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. AUTO-REDIRECT IF ALREADY LOGGED IN
+    window.onload = () => {
+      const token = localStorage.getItem('token');
+      const isAdmin = localStorage.getItem('isAdmin');
+      
+      if (token && isAdmin === 'true') {
+        // Redirect to dashboard within the same /admin/ folder
+        window.location.href = '/admin/dashboard.html';
+      }
+    };
+
+    // 2. HANDLE LOGIN SUBMISSION
+    document.getElementById('admin-login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('error-msg');
+      const btn = document.getElementById('submit-btn');
+
+      // UI State: Reset and Load
+      errorEl.style.display = 'none';
+      btn.innerText = "Verifying...";
+      btn.classList.add('loading');
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          // SAVE TO LOCAL STORAGE
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('isAdmin', 'true');
+          localStorage.setItem('name', data.name || 'Administrator');
+          
+          // SUCCESS: Redirect to Admin Dashboard
+          window.location.href = '/admin/dashboard.html';
+        } else {
+          // FAILURE: Handle 401 Unauthorized
+          errorEl.style.display = 'block';
+          errorEl.innerText = data.message || "Invalid email or password.";
+          btn.innerText = "Sign In to Dashboard";
+          btn.classList.remove('loading');
+        }
+      } catch (err) {
+        // ERROR: Server Down / Network Issue
+        errorEl.style.display = 'block';
+        errorEl.innerText = "Network error. Please ensure the server is running on Port 3000.";
+        btn.innerText = "Sign In to Dashboard";
+        btn.classList.remove('loading');
+      }
+    };
+  </script>
+</body>
+</html>

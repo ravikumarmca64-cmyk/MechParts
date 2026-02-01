@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth - MechParts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #5b4033;
+      --primary-hover: #4a342a;
+      --bg-soft: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --error: #ef4444;
+      --success: #10b981;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: transparent;
+      position: absolute;
+      width: 100%;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    /* Main Container */
+    .auth-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 20px;
+    }
+
+    .auth-card-main {
+      display: flex;
+      width: 1000px;
+      max-width: 100%;
+      min-height: 600px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .auth-card-left {
+      flex: 1;
+      background-color: var(--primary);
+      background-image: linear-gradient(rgba(91, 64, 51, 0.8), rgba(91, 64, 51, 0.9)), 
+                        url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1000');
+      background-size: cover;
+      background-position: center;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .auth-card-right {
+      flex: 1;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .tab-buttons button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .tab-buttons button.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-row { margin-bottom: 1.2rem; }
+    .form-row label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn.primary { background: var(--primary); color: white; }
+    .btn.primary:hover { background: var(--primary-hover); }
+
+    .msg {
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 1.2rem;
+    }
+    .error { color: var(--error); }
+    .success { color: var(--success); }
+
+    @media (max-width: 850px) {
+      .auth-card-left { display: none; }
+      .auth-card-main { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div style="font-size: 1.2rem;"><strong>MechParts</strong></div>
+    <div><a href="/" style="text-decoration:none; font-weight:600; color:var(--primary);">Home</a></div>
+  </div>
+
+  <div class="auth-page">
+    <div class="auth-card-main">
+      <div class="auth-card-left">
+        <h1>Genuine Parts,<br>Right at your door.</h1>
+        <p>Join thousands of mechanics sourcing high-quality machine components.</p>
+      </div>
+
+      <div class="auth-card-right">
+        <div class="tab-buttons">
+          <button id="tab-login" class="active">Login</button>
+          <button id="tab-signup">Signup</button>
+        </div>
+
+        <div id="login-panel">
+          <div class="form-row">
+            <label>Email Address</label>
+            <input id="login-email" type="email" placeholder="name@gmail.com" />
+          </div>
+          <div class="form-row">
+            <label>Password</label>
+            <input id="login-password" type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn primary" id="btn-login">Sign In</button>
+          <div id="login-msg" class="msg"></div>
+        </div>
+
+        <div id="signup-panel" style="display:none;">
+          <div class="form-row">
+            <label>Full Name</label>
+            <input id="signup-name" type="text" placeholder="John Doe" />
+          </div>
+          <div class="form-row">
+            <label>Email Address</label>
+            <input id="signup-email" type="email" placeholder="name@gmail.com" />
+          </div>
+          <div class="form-row">
+            <label>Password</label>
+            <input id="signup-password" type="password" placeholder="Create a password" />
+          </div>
+          <button class="btn primary" id="btn-signup">Create Account</button>
+          <div id="signup-msg" class="msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. UI Tab Switching Logic
+    const loginTab = document.getElementById('tab-login');
+    const signupTab = document.getElementById('tab-signup');
+    const loginPanel = document.getElementById('login-panel');
+    const signupPanel = document.getElementById('signup-panel');
+
+    loginTab.onclick = () => {
+      loginPanel.style.display = 'block';
+      signupPanel.style.display = 'none';
+      loginTab.classList.add('active');
+      signupTab.classList.remove('active');
+    };
+
+    signupTab.onclick = () => {
+      loginPanel.style.display = 'none';
+      signupPanel.style.display = 'block';
+      signupTab.classList.add('active');
+      loginTab.classList.remove('active');
+    };
+
+    // 2. Authentication Logic
+    const API_BASE = '/api/auth';
+
+    // Login Function
+    document.getElementById('btn-login').onclick = async () => {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const msg = document.getElementById('login-msg');
+
+      if (!email || !password) {
+        msg.innerHTML = '<span class="error">Please fill all fields</span>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('name', data.name);
+          localStorage.setItem('role', data.role);
+          window.location.href = '/'; // Redirect to home
+        } else {
+          msg.innerHTML = `<span class="error">${data.message}</span>`;
+        }
+      } catch (err) {
+        msg.innerHTML = '<span class="error">Server connection failed</span>';
+      }
+    };
+
+    // Signup Function
+    document.getElementById('btn-signup').onclick = async () => {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const msg = document.getElementById('signup-msg');
+
+      if (!name || !email || !password) {
+        msg.innerHTML = '<span class="error">Please fill all fields</span>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          alert('Registration successful! Switch to login tab to sign in.');
+          loginTab.click(); // Switch user to login panel automatically
+        } else {
+          msg.innerHTML = `<span class="error">${data.message}</span>`;
+        }
+      } catch (err) {
+        msg.innerHTML = '<span class="error">Database error occurred</span>';
+      }
+    };
+  </script>
+</body>
+</html>

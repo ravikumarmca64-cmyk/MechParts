@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MechParts | Premium Industrial Spares</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #854d0e;
+      --primary-hover: #a16207;
+      --secondary: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --bg-body: #f8fafc;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.9);
+      --border: #e2e8f0;
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; transition: all 0.2s ease-in-out; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .cart-btn {
+      background: var(--secondary);
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .home-hero {
+      padding: 100px 5% 80px;
+      background: radial-gradient(circle at top right, #fefce8, var(--bg-body));
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--secondary);
+    }
+
+    .hero-left p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 500px;
+    }
+
+    .hero-image {
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 50px 100px -20px rgba(0,0,0,0.15);
+    }
+
+    /* Products Grid */
+    .container { max-width: 1200px; margin: 80px auto; padding: 0 5%; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-8px);
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 240px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info { padding: 16px 8px 8px; }
+    .product-info h3 { font-size: 1.1rem; margin: 0 0 8px 0; font-weight: 700; }
+    .product-info p { color: var(--text-muted); font-size: 0.875rem; height: 40px; overflow: hidden; margin-bottom: 20px; }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .price { font-size: 1.25rem; font-weight: 800; color: var(--secondary); }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); transform: scale(1.02); }
+
+    .btn-add { background: var(--secondary); color: white; padding: 8px 16px; border-radius: 10px; }
+    .btn-add:hover { background: var(--primary); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-left p { margin: 0 auto 40px; }
+    }
+  </style>
+</head>
+<body onload="loadHome()">
+
+  <nav class="header">
+    <a href="/" class="logo">Mech<span>Parts</span></a>
+    <div class="nav-links" id="header-right"></div>
+  </nav>
+
+  <header class="home-hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>Reliable Spares for a <span>Moving World.</span></h1>
+        <p>Expertly sourced mechanical components for heavy machinery, automotive, and industrial systems. Precision engineered for durability.</p>
+        <div id="hero-action">
+          <a class="btn btn-primary" href="/auth.html">Get Started</a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800" alt="Machine Gear">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="products-login-msg" style="display:none; text-align:center; padding: 100px 40px; background: white; border-radius: 32px; border: 1px solid var(--border);">
+        <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Private Inventory</h3>
+        <p style="color: var(--text-muted); margin-bottom: 32px;">Please log in to view our professional catalog and pricing.</p>
+        <a href="/auth.html" class="btn btn-primary">Sign In</a>
+    </div>
+
+    <div id="products-section" style="display:none;">
+        <h2 style="font-size: 2rem; margin-bottom: 40px;">Available Inventory</h2>
+        <div id="products" class="products-grid"></div>
+    </div>
+  </main>
+
+  <footer style="padding: 60px 5%; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+    <p>© 2026 MechParts Industrial. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // 1. Session & UI Management
+    async function loadHome() {
+        const token = localStorage.getItem('token');
+        const name = localStorage.getItem('name');
+        const headerRight = document.getElementById('header-right');
+        const loginMsg = document.getElementById('products-login-msg');
+        const productsSection = document.getElementById('products-section');
+        const heroAction = document.getElementById('hero-action');
+
+        if (token) {
+            headerRight.innerHTML = `
+                <a href="/cart.html" class="cart-btn">
+                  Cart <span id="cart-count" class="cart-badge">0</span>
+                </a>
+                <span style="font-weight:700; color:var(--secondary);">Hi, ${name}</span>
+                <button onclick="logout()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-weight:600; margin-left:10px;">Logout</button>
+            `;
+            heroAction.innerHTML = `<a class="btn btn-primary" href="#products-section">Explore Catalog</a>`;
+            loginMsg.style.display = 'none';
+            productsSection.style.display = 'block';
+            fetchProducts();
+            updateCartCount();
+        } else {
+            headerRight.innerHTML = `
+                <a href="/auth.html">Login</a>
+                <a href="/auth.html" class="btn btn-primary" style="padding: 8px 20px; color: white !important;">Join</a>
+            `;
+            loginMsg.style.display = 'block';
+            productsSection.style.display = 'none';
+        }
+    }
+
+    // 2. Fetch Data from API
+    async function fetchProducts() {
+        try {
+            const res = await fetch('/api/products');
+            const products = await res.json();
+            const productsDiv = document.getElementById('products');
+
+            // MAPS: 'p.image' for DB column and '₹' for Rupee
+            productsDiv.innerHTML = products.map(p => `
+                <article class="product-card">
+                    <div class="img-wrapper">
+                        <img src="${p.image || 'https://images.unsplash.com/photo-1530046339160-ce3e5b0c7a2f?auto=format&fit=crop&q=80&w=400'}" 
+                             alt="${p.name}" 
+                             onerror="this.src='https://images.unsplash.com/photo-1530046339160-ce3e5b0c7a2f?auto=format&fit=crop&q=80&w=400'">
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p>${p.description || 'Genuine replacement part.'}</p>
+                        <div class="price-row">
+                            <span class="price">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                            <button class="btn btn-add" onclick="addToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price})">Add</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        } catch (err) {
+            console.error("System connection error:", err);
+            productsDiv.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--danger);">Unable to load inventory. Please try again later.</p>`;
+        }
+    }
+
+    // 3. Cart Interaction Logic
+    function addToCart(id, name, price) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existing = cart.find(item => item.id === id);
+        
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ id, name, price, quantity: 1 });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        
+        // Visual Feedback
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "✓ Added";
+        btn.style.background = "#10b981";
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.background = "";
+        }, 800);
+    }
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countEl = document.getElementById('cart-count');
+        if (countEl) countEl.innerText = count;
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('name');
+        localStorage.removeItem('isAdmin');
+        window.location.reload();
+    }
+  </script>
+</body>
+</html>
